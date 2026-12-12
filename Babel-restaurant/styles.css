@@ -1,0 +1,969 @@
+/*  reset */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/*adding a color for the full background body and changing the color of the words  */
+body{
+    background-color: black;
+    color: white;
+}
+
+/* remove the line and color of the links */
+a{
+    text-decoration: none;
+    color: inherit;
+}
+
+/*header styling*/
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px;
+    position: fixed;
+    top: 0; /* making the image covering the top of the page */
+    left: 0;
+    z-index:10; 
+}
+
+/* style the logo */
+.logo img{
+    width: 250px;
+    height: auto;
+}
+
+/* styling the lang options */
+.lang{
+    background-color: #202027;
+    color: #b5b5ba;
+    font-size: 16px;
+    border: 1px solid gray;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 12%;
+    padding: 10px 5px;
+    width: 55px;
+    height: 44px;
+}
+
+.lang option{
+    background-color: #48484e;
+    color: #b5b5ba;
+}
+
+/*style for the humberger buton*/
+.header-btn{
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #252529;
+    border: none;
+    cursor: pointer;
+    padding: 12px 8px;
+}
+
+.header-btn span{
+    width: 25px;
+    height: 4px;
+    background-color: white;
+}
+
+/* hiding the menu */
+.nav-menu{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20; /* place the menu before the other header elemnts */
+    background-color: rgba(0, 0, 0, 0.85); /* making the backgrd black*/
+    
+}
+
+.nav-menu ul{
+    list-style: none;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.nav-menu a{
+    font-size: 28px;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    color: white;
+    transition: color 0.2s;
+}
+.nav-menu a:hover {
+    color: #a96828;
+}
+/* making the menu open and close */
+#menu-toggle{
+    display: none;
+}
+/*when click x the menu is open and show the nav links*/
+#menu-toggle:checked ~ .nav-menu {
+    display: flex;
+}
+#menu-toggle:checked ~ .header-btn {
+    display: none;
+}
+
+.close-btn {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    z-index: 30;
+}
+
+.close-btn span {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+}
+
+.close-btn span:first-child {
+    transform: rotate(45deg);
+}
+
+.close-btn span:last-child {
+    transform: rotate(-45deg);
+}
+
+/*slideshow */
+ .slider{
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+} 
+
+.slider img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+
+}
+
+/* styling story section */
+.story{
+    background-image: url(./images/Story.png);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+    gap: 20px;
+}
+
+/*styling the story header */
+.story h2{
+    font-size: 30px;
+    letter-spacing: 4px;
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+    padding: 10px 20px;
+}
+
+/* story parg style */
+.story p{
+    font-size: 18px;
+    line-height: 1.5;
+    max-width: 1100px;
+}
+/* styling the scroll down sentence below story section */
+.scroll-down{
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    text-align: center;
+    color: white;
+    letter-spacing: 5px;
+    font-size: 20px;
+    z-index: 5;
+}
+
+.scroll-down span{
+    font-size: 30px;
+}
+
+.scroll-down p{
+    margin-top: 15px;
+}
+
+.branch-row{
+    display: flex;
+    width: 100%;
+}
+
+.branch{
+    flex: 1; /* it allows the elemts to share the available space equally*/
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    align-items: center;
+}
+
+.dbayeh{
+    background-image: url(./images/places/dbayeh.jpg);
+}
+
+.bay{
+    background-image: url(./images/places/Bay.jpg);
+}
+
+.bahr{
+    background-image: url(./images/places/Baher.jpg);
+}
+
+.kuwait{
+    background-image: url(./images/places/kuwait.jpg);
+}
+
+.egypt{
+    background-image: url(./images/places/eygpt.jpg);
+}
+
+.iraq{
+    background-image: url(./images/places/iraq.jpg);
+}
+
+.quatar{
+    background-image: url(./images/places/quatar.jpg);
+}
+
+.dubai{
+    background-image: url(./images/places/dubai.jpg);
+}
+
+.social{
+    background-image: url(./images/places/SocialM.jpg);
+}
+
+.news{
+    background-image: url(./images/places/News.jpg);
+}
+
+.careers{
+    background-image: url(./images/places/Careers.jpg);
+}
+
+.contact{
+    background-image: url(./images/places/Contact.jpg);
+}
+.branch span{
+    /* i added here the 2 lines between the span sentence*/
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+    padding: 10px 20px;
+}
+
+.iraq p{
+    font-size: 15px;
+    margin-top: 10px;
+    text-transform: none;
+}
+
+
+
+/* styles for about.html */
+.about{
+   background-image: linear-gradient(
+    to right,
+    black,
+    transparent 35%,
+    transparent 65%,
+    black
+), url("./images/Story.png");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.story-about{
+    width: 23%;
+}
+
+.cuisine-about{
+    width:23%;
+}
+
+.story-about h1{
+    font-size: 40px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    color: #a96828;
+    margin-bottom: 20px;
+}
+
+.cuisine-about h2{
+    font-size: 40px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    color: #a96828;
+    margin-bottom: 20px;
+}
+
+.story-about p{
+    font-size: 18px;
+    color: #b5b5b5;
+    line-height: 1.2;
+}
+
+.cuisine-about p{
+    font-size: 18px;
+    color: #b5b5b5;
+    line-height: 1.2;
+}
+
+
+/* here the styles of dbayeh.html*/
+.dbayeh-content {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.dbayeh-content .images {
+    display: flex;
+    width: 100%;
+    transition: transform 0.8s ease;
+}
+
+.dbayeh-content .images > div {
+    flex: 0 0 100%;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+}
+
+.dbayeh-content .intro{
+    width: 25%;
+}
+
+.dbayeh-content input[type="radio"]{
+    display: none;
+}
+.image0 {
+    background-image: linear-gradient(
+        to right,
+        black 25%,
+        transparent 45%
+    ), url("./images/dbayePage/dbayeh-page.jpg");
+}
+
+.image1 {
+    background-image: url("./images/dbayePage/swipe1.jpg");
+}
+
+.image2 {
+    background-image: url("./images/dbayePage/swipe2.jpg");
+}
+
+.image3 {
+    background-image: url("./images/dbayePage/swipe3.jpg");
+}
+
+.image4 {
+    background-image: url("./images/dbayePage/swipe4.jpg");
+}
+
+.image5 {
+    background-image: url("./images/dbayePage/swipe5.jpg");
+}
+
+.image6 {
+    background-image: url("./images/dbayePage/swipe6.jpg");
+}
+
+.image7 {
+    background-image: url("./images/dbayePage/swipe7.jpg");
+}
+
+.image8 {
+    background-image: url("./images/dbayePage/swipe8.jpg");
+}
+
+.image9 {
+    background-image: url("./images/dbayePage/swipe9.jpg");
+}
+
+.image10 {
+    background-image: url("./images/dbayePage/swipe10.jpg");
+}
+
+.image11 {
+    background-image: url("./images/dbayePage/swipe11.jpg");
+}
+
+.image12 {
+    background-image: url("./images/dbayePage/swipe12.jpg");
+}
+
+.image13 {
+    background-image: url("./images/dbayePage/swipe13.jpg");
+}
+.dbayeh-content > div[class^="swipe"] {
+    display: none;
+}
+
+#swipe0:checked ~ .images {
+    transform: translate3d(0, 0, 0);
+}
+
+#swipe1:checked ~ .images {
+    transform: translate3d(-100%, 0, 0);
+}
+
+#swipe2:checked ~ .images {
+    transform: translate3d(-200%, 0, 0);
+}
+
+#swipe3:checked ~ .images {
+    transform: translate3d(-300%, 0, 0);
+}
+
+#swipe4:checked ~ .images {
+    transform: translate3d(-400%, 0, 0);
+}
+
+#swipe5:checked ~ .images {
+    transform: translate3d(-500%, 0, 0);
+}
+
+#swipe6:checked ~ .images {
+    transform: translate3d(-600%, 0, 0);
+}
+
+#swipe7:checked ~ .images {
+    transform: translate3d(-700%, 0, 0);
+}
+
+#swipe8:checked ~ .images {
+    transform: translate3d(-800%, 0, 0);
+}
+
+#swipe9:checked ~ .images {
+    transform: translate3d(-900%, 0, 0);
+}
+
+#swipe10:checked ~ .images {
+    transform: translate3d(-1000%, 0, 0);
+}
+
+#swipe11:checked ~ .images {
+    transform: translate3d(-1100%, 0, 0);
+}
+
+#swipe12:checked ~ .images {
+    transform: translate3d(-1200%, 0, 0);
+}
+
+#swipe13:checked ~ .images {
+    transform: translate3d(-1300%, 0, 0);
+}
+
+#swipe0:checked ~ .swipe0,
+#swipe1:checked ~ .swipe1,
+#swipe2:checked ~ .swipe2,
+#swipe3:checked ~ .swipe3,
+#swipe4:checked ~ .swipe4,
+#swipe5:checked ~ .swipe5,
+#swipe6:checked ~ .swipe6,
+#swipe7:checked ~ .swipe7,
+#swipe8:checked ~ .swipe8,
+#swipe9:checked ~ .swipe9,
+#swipe10:checked ~ .swipe10,
+#swipe11:checked ~ .swipe11,
+#swipe12:checked ~ .swipe12,
+#swipe13:checked ~ .swipe13 {
+    display: block;
+}
+
+.intro p{
+    font-size: 18px;
+    color: #b5b5b5;
+    line-height: 1.2;
+}
+
+.dbayeh-header .lang {
+    margin-right: 15px;
+}
+
+.dbayeh-content .arrow {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.dbayeh-content .arrow.left{
+    left: 25px;
+    right: auto;
+}
+
+/* styling the dropdown of the reataurant */
+.branch-dropdown {
+    position: relative;
+    margin-right: 15px;
+}
+
+.branch-select {
+    background-color: #202027;
+    color: #b5b5ba;
+    font-family: inherit;
+    font-size: 16px;
+    width: 160px;
+    height: 44px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.branch-options {
+    position: absolute;
+    width: 100%;
+    background-color: rgba(32, 32, 39, 0.95);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s
+}
+
+.branch-options a {
+    display: block;
+    padding: 15px 20px;
+    color: #b5b5ba;
+    font-size: 16px;
+    transition: color 0.50s;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    
+}
+
+#branch-toggle:checked ~ .branch-options {
+    max-height: 250px;
+}
+#branch-toggle {
+    display: none;
+}
+
+
+/* Change only the hovered text color */
+.branch-options a:hover {
+    color: #a96828;
+}
+
+.branch-select:hover {
+    color: #a96828;
+    transition: color 0.50s;
+}
+
+/*styling the contact page*/
+/* Styling contact.html */
+
+.contact-us {
+    width: 75%;
+    margin: 0 auto;
+    padding-top: 90px;
+    padding-bottom: 30px;
+    color: #b5b5b5;
+}
+
+.headquarter {
+    text-align: center;
+}
+
+.contact-us h2 {
+    font-size: 22px;
+    color: #a96828;
+    margin-bottom: 10px;
+}
+
+.contact-us p {
+    font-size: 16px;
+}
+
+.contact-us .email {
+    color: #347b87;
+    font-size: 16px;
+
+}
+
+.contact-us .locate-map {
+    font-size: 20px;
+    text-decoration: underline;
+}
+
+.contact-branches {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 80px;
+}
+
+.branch-info {
+    width: 25%;
+    text-align: center;
+    padding: 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    margin-top: 70px;
+}
+
+.contact-form p {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background-color: black;
+    color: white;
+    border: 1px solid gray;
+    padding: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.contact-form input {
+    height: 32px;
+}
+
+.contact-form textarea {
+    height: 165px;
+    resize: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: white;
+    opacity: 1;
+}
+
+.contact-form button {
+    background-color: #a96828;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: background-color 0.3s, color 0.5s;
+}
+.contact-form button:hover {
+    background-color: white;
+    color: #a96828;
+}
+
+
+
+
+/* responsive */
+
+/* this is applies if width=770px or smaller */
+ @media (max-width:749px) {
+    header{
+        padding: 15px 20px;
+    }
+
+    .logo img{
+        width: 150px;
+    }
+
+    .lang{
+        font-size: 14px;
+        margin-right: 15px;
+    }
+
+    .branch-row{
+        flex-direction: column;
+    }
+
+    .branch{
+        min-height: 300px;
+        font-size: 20px;
+    }
+
+    .story{
+        padding: 25px;
+    }
+
+    .story h2{
+        font-size: 24px;
+    }
+
+    .story p{
+        font-size: 16px;
+    }
+
+    .nav-menu a{
+        font-size: 18px;
+    }
+
+    .nav-menu ul{
+        gap: 10px;
+    }
+
+    .close-btn{
+        top: 15px;
+        right: 20px;
+    }
+
+ }
+
+ /* making about.html responsive */
+/* Tablet responsive design */
+@media (min-width: 750px) and (max-width: 1024px) {
+
+    .story-about {
+        width: 45%;
+    }
+
+    .cuisine-about {
+        width: 45%;
+    }
+}
+
+
+/* Mobile responsive design */
+@media (max-width: 749px) {
+
+    /* Header */
+    header {
+        padding: 15px 20px;
+    }
+
+    .logo img {
+        width: 150px;
+    }
+
+    .lang {
+        font-size: 14px;
+        margin-right: 15px;
+    }
+
+    /* Restaurant branches */
+    .branch-row {
+        flex-direction: column;
+    }
+
+    .branch {
+        min-height: 300px;
+        font-size: 20px;
+    }
+
+    /* Homepage story section */
+    .story {
+        padding: 25px;
+    }
+
+    .story h2 {
+        font-size: 24px;
+    }
+
+    .story p {
+        font-size: 16px;
+    }
+
+    /* Navigation menu */
+    .nav-menu {
+        overflow-y: auto;
+    }
+
+    .nav-menu a {
+        font-size: 18px;
+    }
+
+    .nav-menu ul {
+        gap: 10px;
+    }
+
+    .close-btn {
+        top: 15px;
+        right: 20px;
+    }
+
+    /* About page */
+    .about {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        padding: 100px 20px 20px;
+        gap: 20px;
+        background-image: url("./images/Story.png");
+    }
+
+    .story-about {
+        width: 100%;
+    }
+
+    .cuisine-about {
+        width: 100%;
+    }
+
+    .story-about h1 {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    .cuisine-about h2 {
+        font-size: 36px;
+        letter-spacing: 3px;
+    }
+
+    .story-about p {
+        font-size: 14px;
+    }
+
+    .cuisine-about p {
+        font-size: 14px;
+    }
+
+    .about br {
+        display: none;
+    }
+
+    /* responsiveness for the dbaye page */
+    @media(min-width:750px) and (max-width:1024px){
+        .dbayeh-content.intro{
+            width: 45%;
+        }
+         .image0 {
+        background-image: linear-gradient(
+            to right,
+            black 45%,
+            transparent 60%
+        ), url("./images/dbayePage/dbayeh-page.jpg");
+    }
+    }
+    
+    /* Dbayeh page responsive */
+
+.image0 {
+    background-image: url("./images/dbayePage/dbayeh-page.jpg");
+}
+
+.dbayeh-content .images > div {
+    position: relative;
+    padding: 0;
+}
+
+.dbayeh-content .intro {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 40px 20px 10px;
+}
+
+.intro p {
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.dbayeh-header .branch-select {
+    width: 135px;
+    font-size: 12px;
+    padding: 10px 15px;
+}
+
+.dbayeh-header .lang {
+    margin-right: 5px;
+}
+
+.dbayeh-header .branch-dropdown {
+    margin-right: 10px;
+}
+
+
+}
+
+/*making contact page responsive*/
+/* Making contact page responsive */
+
+/* Tablet responsive */
+@media (min-width: 750px) and (max-width: 1024px) {
+    .contact-us {
+        width: 96%;
+        padding-top: 50px;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 749px) {
+    .contact-us {
+        width: 95%;
+        padding-top: 15px;
+    }
+
+    .contact-branches {
+        flex-direction: column;
+        align-items: center;
+        row-gap: 40px;
+    }
+
+    .branch-info {
+        width: 100%;
+    }
+}
+
+
